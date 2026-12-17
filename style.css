@@ -1,0 +1,121 @@
+/* Soliton Maths — shared styles
+   Palette extracted from the Soliton logos (~/soliton-docs/media/images):
+   teal-green circle gradient (#205051 .. #104050), white wave, cyan sci-fi
+   streams (#4de8dc), black ground. */
+:root {
+  --bg: #04090a;
+  --panel: #0a1414;
+  --panel2: #101c1c;
+  --border: #1d3534;
+  --text: #e7f2f0;
+  --muted: #8ca8a4;
+  --accent: #3fd6c2;      /* teal primary (links) */
+  --accent2: #4de8dc;     /* sci-fi cyan */
+  --amber: #e0a44c;       /* single warm accent, used for the geodesic */
+  --green: #46d68c;
+  --teal-deep: #205051;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono, code { font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+
+nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.4rem;
+  padding: 0.55rem 2rem;
+  background: rgba(4,9,10,0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+}
+nav .brand {
+  display: flex; align-items: center; gap: 0.55rem;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em;
+  color: var(--text);
+}
+nav .brand img { height: 32px; width: auto; display: block; }
+nav .brand:hover { text-decoration: none; color: var(--accent2); }
+nav a:not(.brand) { color: var(--muted); font-size: 0.95rem; }
+nav a:not(.brand):hover { color: var(--text); text-decoration: none; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+header.hero {
+  display: flex; align-items: center; gap: 2.2rem; flex-wrap: wrap;
+  padding: 3rem 0 1.6rem;
+}
+header.hero .hero-text { flex: 1 1 340px; }
+header.hero h1 {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 2.4rem; margin: 0 0 0.4rem; letter-spacing: 0.01em;
+}
+header.hero .tagline { color: var(--muted); font-size: 1.12rem; margin: 0; }
+header.hero .hero-logo { height: 110px; width: auto; }
+header.hero .hero-scifi {
+  flex: 0 1 400px; max-width: 400px; border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+section { padding: 2.2rem 0 0.6rem; }
+section > h2 {
+  font-size: 1.5rem; margin: 0 0 1.2rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.1rem 1.2rem;
+}
+.card h3 { margin: 0 0 0.5rem; font-size: 1.08rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.card .tag {
+  display: inline-block; margin-top: 0.7rem; font-size: 0.8rem;
+  color: var(--accent2); border: 1px solid var(--border);
+  padding: 0.1rem 0.55rem; border-radius: 999px;
+}
+
+ul.interests { list-style: none; margin: 0; padding: 0; }
+ul.interests li {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.9rem 1.2rem; margin-bottom: 0.8rem;
+}
+ul.interests li .name { font-weight: 600; }
+ul.interests li .desc { color: var(--muted); font-size: 0.95rem; }
+ul.interests li.featured { border-color: var(--accent); }
+
+.repos { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+.repos li { padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.repos li:last-child { border-bottom: none; }
+.repos .repo-name { font-weight: 600; font-family: "Cascadia Code", Consolas, monospace; }
+.repos .repo-desc { color: var(--muted); font-size: 0.92rem; }
+.repos .repo-lang { color: var(--accent2); font-size: 0.82rem; margin-left: 0.5rem; }
+
+.links-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+.links-row a.btn {
+  display: inline-block; padding: 0.55rem 1.1rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+}
+.links-row a.btn:hover { border-color: var(--accent); text-decoration: none; }
+
+.brand-in-wild { margin-top: 1.6rem; }
+.brand-in-wild img {
+  max-width: 420px; width: 100%; border-radius: 12px; border: 1px solid var(--border);
+}
+
+footer {
+  margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 0.9rem;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+.note { color: var(--muted); font-size: 0.9rem; }

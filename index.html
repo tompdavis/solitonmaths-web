@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soliton Maths — Tom Davis</title>
+<meta name="description" content="Soliton Maths: research ideas, interests and links for Tom Davis — mathematics, physics and quantitative finance.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="."><img src="assets/logo.png" alt="Soliton Maths logo">soliton maths</a>
+  <a href="#research">Research ideas</a>
+  <a href="#interests">Interests</a>
+  <a href="#links">Links</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-text">
+    <img class="hero-logo" src="assets/logo.png" alt="Soliton Maths logo">
+    <h1>soliton maths</h1>
+    <p class="tagline">Tom Davis — mathematics, physics &amp; quantitative finance.
+    PhD theoretical physics, CFA; quant at FactSet.
+    Writing at <a href="https://solitonmaths.substack.com">solitonmaths.substack.com</a>.</p>
+  </div>
+  <img class="hero-scifi" src="assets/SolitonSciFiLogo.png" alt="" aria-hidden="true">
+</header>
+
+<!-- ============================================================
+     RESEARCH IDEAS — edit the cards below with your own ideas.
+     ============================================================ -->
+<section id="research">
+  <h2>Research ideas</h2>
+  <div class="cards">
+
+    <div class="card">
+      <h3>Malliavin weights &times; differentiable ML</h3>
+      <p>Augmenting automatic differentiation with Malliavin calculus weights for
+      stable, unbiased sensitivity estimation (Davis 2022). Work in progress toward
+      a Wilmott submission — combining Differential ML (Huge &amp; Savine) with
+      Malliavin weights.</p>
+      <span class="tag">stochastic analysis &middot; ML</span>
+    </div>
+
+    <div class="card">
+      <h3>Hermite expansions for pricing</h3>
+      <p>Series expansions in Hermite polynomials for densities and option prices:
+      convergence, tail behaviour and practical truncation.
+      See <em>Math Enthusiast</em> 21(1):71&ndash;87 (2024).</p>
+      <span class="tag">spectral methods</span>
+    </div>
+
+    <div class="card">
+      <h3>Information geometry of statistical manifolds</h3>
+      <p>The Fisher&ndash;Rao metric as a practical tool for comparing probability
+      models. First stop: the Gaussian family as a Poincar&eacute; disk —
+      <a href="information-geometry/">interactive demo &rarr;</a></p>
+      <span class="tag">geometry of statistics</span>
+    </div>
+
+    <div class="card">
+      <h3>Solitons, integrable systems &amp; markets</h3>
+      <p>Nonlinear-wave mathematics as structure for modelling: solitons,
+      conservation laws, and what integrability does and does not buy you
+      in a financial context.</p>
+      <span class="tag">mathematical physics</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     INTERESTS — first item is Information Geometry (interactive).
+     ============================================================ -->
+<section id="interests">
+  <h2>Interests</h2>
+  <ul class="interests">
+    <li class="featured">
+      <div class="name">Information geometry</div>
+      <div class="desc">Fisher&ndash;Rao geometry of probability distributions.
+      <a href="information-geometry/">Interactive Poincar&eacute; disk for Gaussian
+      distributions &rarr;</a> — two movable points, constant-&mu; and constant-&sigma;
+      grid lines, geodesics, KL divergence and midpoints.</div>
+    </li>
+    <li>
+      <div class="name">Malliavin calculus &amp; stochastic analysis</div>
+      <div class="desc">Weights, integration by parts on Wiener space, and
+      applications to sensitivities.</div>
+    </li>
+    <li>
+      <div class="name">Spectral methods &amp; special functions</div>
+      <div class="desc">Hermite and other expansions for densities, prices and
+      operators.</div>
+    </li>
+    <li>
+      <div class="name">Mathematical physics — solitons &amp; integrable systems</div>
+      <div class="desc">Nonlinear waves, conservation laws, and the physics&ndash;finance
+      interface.</div>
+    </li>
+    <li>
+      <div class="name">Machine learning &amp; statistics for finance</div>
+      <div class="desc">Differentiable methods, model risk, and what statistics
+      can say about markets.</div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================
+     LINKS — Substack, YouTube, GitHub repos.
+     ============================================================ -->
+<section id="links">
+  <h2>Links</h2>
+  <div class="links-row">
+    <a class="btn" href="https://solitonmaths.substack.com">Substack — solitonmaths.substack.com</a>
+    <a class="btn" href="https://www.youtube.com/@soliton-maths">YouTube — @soliton-maths</a>
+    <a class="btn" href="https://github.com/tompdavis">GitHub — tompdavis</a>
+  </div>
+
+  <div class="brand-in-wild">
+    <img src="assets/SolitonTubeStopLogo.png" alt="Soliton Maths logo on a London Underground platform wall">
+    <p class="note">The brand, as it appears on the Northern line.</p>
+  </div>
+
+  <h3 style="margin-top:1.6rem;">Public repositories</h3>
+  <ul class="repos">
+    <li>
+      <a class="repo-name" href="https://github.com/tompdavis/malliavin_diffml">malliavin_diffml</a>
+      <span class="repo-lang">Jupyter Notebook</span>
+      <div class="repo-desc">Research repository for an AI-assisted submission to Wilmott
+      magazine: Differential ML (Huge &amp; Savine) augmented with Malliavin weights
+      (Davis 2022 and extensions).</div>
+    </li>
+    <li>
+      <a class="repo-name" href="https://github.com/tompdavis/Julia-LRM">Julia-LRM</a>
+      <span class="repo-lang">Julia</span>
+      <div class="repo-desc">Julia implementation work.</div>
+    </li>
+    <li>
+      <a class="repo-name" href="https://github.com/tompdavis/hermes-zulip-plugin">hermes-zulip-plugin</a>
+      <span class="repo-lang">Python</span>
+      <div class="repo-desc">Zulip gateway platform plugin for Hermes Agent.</div>
+    </li>
+    <li>
+      <a class="repo-name" href="https://github.com/tompdavis/numbersandwords-preview">numbersandwords-preview</a>
+      <span class="repo-lang">HTML</span>
+      <div class="repo-desc">Preview for a London tutor website.</div>
+    </li>
+  </ul>
+</section>
+
+<footer>
+  Soliton Maths &middot; <span class="mono">solitonmaths.co.uk</span> &middot;
+  local build &middot; <span class="note">edit the HTML files to make this yours</span>
+</footer>
+
+</div>
+</body>
+</html>

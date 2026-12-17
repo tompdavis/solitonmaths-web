@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information geometry — Poincaré disk of Gaussians | Soliton Maths</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .ig-layout { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+  .disk-panel { flex: 1 1 480px; min-width: 320px; }
+  .readout { flex: 1 1 300px; min-width: 280px; }
+  svg#disk { width: 100%; height: auto; display: block;
+    background: radial-gradient(circle at 50% 50%, #081413 0%, #04090a 70%);
+    border: 1px solid var(--border); border-radius: 12px; touch-action: none; }
+  .readout .card { margin-bottom: 0.9rem; }
+  .readout h3 { font-size: 1rem; }
+  .kv { display: flex; justify-content: space-between; gap: 1rem;
+    font-size: 0.95rem; padding: 0.15rem 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: "Cascadia Code", Consolas, monospace; }
+  .swatch { display: inline-block; width: 22px; height: 0; border-top: 3px solid;
+    vertical-align: middle; margin-right: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.7rem;
+    color: var(--muted); font-size: 0.88rem; }
+  .ctrl { display: flex; gap: 0.8rem; align-items: center; margin: 0.4rem 0 1rem;
+    color: var(--muted); font-size: 0.92rem; }
+  .ctrl button { background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.3rem 0.9rem; cursor: pointer; }
+  .ctrl button:hover { border-color: var(--accent); }
+  .hint { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+  text.grid-label { fill: #7fa09b; font-size: 11px; font-family: inherit; }
+  text.anno { fill: #8ca8a4; font-size: 12px; }
+  text.plabel { font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="Soliton Maths logo">soliton maths</a>
+  <a href="../#research">Research ideas</a>
+  <a href="../#interests">Interests</a>
+  <a href="../#links">Links</a>
+</nav>
+
+<div class="wrap" style="max-width:1150px;">
+
+<header class="hero" style="padding-bottom:1rem;">
+  <h1 style="font-size:1.9rem;">Information geometry: the Poincaré disk of Gaussians</h1>
+  <p class="tagline">Drag the two points. Each is a Gaussian distribution
+  N(&mu;, &sigma;&sup2;) with coordinates (&mu;, &sigma;); the boundary of the disk is
+  &sigma; &rarr; 0, i.e. infinite precision.</p>
+</header>
+
+<div class="ig-layout">
+
+  <div class="disk-panel">
+    <svg id="disk" viewBox="0 0 620 580" xmlns="http://www.w3.org/2000/svg">
+      <g id="gridG"></g>
+      <g id="dynG"></g>
+      <g id="handleG"></g>
+    </svg>
+    <div class="legend">
+      <span><span class="swatch" style="border-color:#26443f;"></span>grid: &mu; = const (geodesics), &sigma; = const (horocycles)</span>
+      <span><span class="swatch" style="border-color:#e0a44c;"></span>geodesic (FR)</span>
+      <span><span class="swatch" style="border-color:#e0a44c; border-top-width:6px; border-top-style:solid;"></span>geodesic midpoint</span>
+      <span><span class="swatch" style="border-color:#cfe5e1; border-top-style:dashed;"></span>density mixture &radic;(p&#8321;p&#8322;)</span>
+    </div>
+    <p class="hint">Drag P&#8321; and P&#8322; around the disk. Grey curves: constant
+    &mu; lines are geodesics; constant &sigma; lines are horocircles tangent to the
+    boundary at the point &mu; &rarr; &plusmn;&infin; (right-hand edge).</p>
+  </div>
+
+  <aside class="readout">
+    <div class="card">
+      <h3 style="color:#4de8dc;">P&#8321;</h3>
+      <div class="kv"><span class="k">&mu;&#8321;</span><span class="v" id="mu1"></span></div>
+      <div class="kv"><span class="k">&sigma;&#8321;</span><span class="v" id="sig1"></span></div>
+      <div class="kv"><span class="k">precision 1/&sigma;&#8321;&sup2;</span><span class="v" id="lam1"></span></div>
+    </div>
+    <div class="card">
+      <h3 style="color:#f2f7f6;">P&#8322;</h3>
+      <div class="kv"><span class="k">&mu;&#8322;</span><span class="v" id="mu2"></span></div>
+      <div class="kv"><span class="k">&sigma;&#8322;</span><span class="v" id="sig2"></span></div>
+      <div class="kv"><span class="k">precision 1/&sigma;&#8322;&sup2;</span><span class="v" id="lam2"></span></div>
+    </div>
+    <div class="card">
+      <h3>Divergence &amp; distance</h3>
+      <div class="kv"><span class="k">KL(P&#8321; &#8214; P&#8322;)</span><span class="v" id="kl12"></span></div>
+      <div class="kv"><span class="k">KL(P&#8322; &#8214; P&#8321;)</span><span class="v" id="kl21"></span></div>
+      <div class="kv"><span class="k">geodesic length d(P&#8321;,P&#8322;)</span><span class="v" id="dist"></span></div>
+    </div>
+    <div class="card">
+      <h3 style="color:#e0a44c;">Midpoint M <span class="note">(half the geodesic length from each end)</span></h3>
+      <div class="kv"><span class="k">&mu;<sub>M</sub></span><span class="v" id="muM"></span></div>
+      <div class="kv"><span class="k">&sigma;<sub>M</sub></span><span class="v" id="sigM"></span></div>
+    </div>
+    <div class="card" id="mixCard">
+      <h3 style="color:#cfe5e1;">Density mixture &radic;(p&#8321;p&#8322;) normalised</h3>
+      <div class="kv"><span class="k">&mu;<sub>mix</sub></span><span class="v" id="muMix"></span></div>
+      <div class="kv"><span class="k">&sigma;<sub>mix</sub></span><span class="v" id="sigMix"></span></div>
+      <p class="note" style="margin:0.5rem 0 0;">The normalised geometric mean of the two
+      densities. Note: it does <em>not</em> generally lie on the Fisher&ndash;Rao
+      geodesic — the geodesic midpoint above is the true half-way point of the metric.</p>
+    </div>
+    <div class="ctrl">
+      <label><input type="checkbox" id="mixToggle" checked> show mixture</label>
+      <button id="resetBtn" type="button">reset</button>
+    </div>
+    <div class="card">
+      <h3>The model</h3>
+      <p class="note">Fisher&ndash;Rao metric for N(&mu;, &sigma;&sup2;):
+      ds&sup2; = (d&mu;&sup2; + 2d&sigma;&sup2;)/&sigma;&sup2;. With y = &radic;2&thinsp;&sigma;
+      this is (twice) the hyperbolic metric (d&mu;&sup2;+dy&sup2;)/y&sup2; on the upper
+      half-plane, and the Cayley map w = (z&minus;i)/(z+i), z = &mu; + iy, sends it to the
+      Poincar&eacute; disk. Geodesics are arcs perpendicular to the boundary; the
+      constant-&sigma; lines are horocycles. KL between Gaussians is closed-form:</p>
+      <p class="note mono" style="margin-bottom:0;">KL = ln(&sigma;&#8322;/&sigma;&#8321;)
+      + (&sigma;&#8321;&sup2;+(&mu;&#8321;&minus;&mu;&#8322;)&sup2;)/2&sigma;&#8322;&sup2; &minus; &frac12;</p>
+    </div>
+  </aside>
+
+</div>
+
+<footer>
+  <a href="../">&larr; back to Soliton Maths</a>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+window.__errors = [];
+window.addEventListener("error", function (e) { window.__errors.push(String(e.message)); });
+
+// ---------- geometry constants ----------
+var CX = 300, CY = 290, R = 250;          // disk centre & radius in viewBox units
+var SVGNS = "http://www.w3.org/2000/svg";
+var SQRT2 = Math.SQRT2;
+
+// ---------- complex helpers (points as {re, im}) ----------
+function cadd(a, b) { return { re: a.re + b.re, im: a.im + b.im }; }
+function csub(a, b) { return { re: a.re - b.re, im: a.im - b.im }; }
+function cmul(a, b) { return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }; }
+function cdiv(a, b) {
+  var d = b.re * b.re + b.im * b.im;
+  return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d };
+}
+// half-plane z = mu + i*sqrt(2)*sigma  ->  Poincare disk
+function phi(z) { return cdiv(csub(z, { re: 0, im: 1 }), cadd(z, { re: 0, im: 1 })); }
+// Poincare disk -> half-plane
+function invphi(w) {
+  return cdiv(cmul({ re: 0, im: 1 }, cadd(w, { re: 1, im: 0 })),
+              csub({ re: 1, im: 0 }, w));
+}
+function toScreen(w) { return { x: CX + R * w.re, y: CY - R * w.im }; }
+
+// ---------- SVG helpers ----------
+var svg = document.getElementById("disk");
+function el(name, attrs, parent) {
+  var n = document.createElementNS(SVGNS, name);
+  for (var k in attrs) n.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(n);
+  return n;
+}
+function polylineFrom(ptsZ, cls, parent) {
+  // ptsZ: array of half-plane complex points -> screen polyline
+  var d = "";
+  for (var i = 0; i < ptsZ.length; i++) {
+    var s = toScreen(phi(ptsZ[i]));
+    d += (i === 0 ? "M" : "L") + s.x.toFixed(2) + " " + s.y.toFixed(2);
+  }
+  return el("path", { d: d, fill: "none", "class": cls }, parent);
+}
+
+// ---------- static grid ----------
+function drawGrid() {
+  var g = document.getElementById("gridG");
+  // disk boundary
+  el("circle", { cx: CX, cy: CY, r: R, fill: "none", stroke: "#466b66", "stroke-width": 1.5 }, g);
+
+  var muVals = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+  var sigVals = [0.2, 0.3, 0.45, 0.6, 0.9, 1.3, 2.0, 3.0];
+  var i, j, pts, z;
+
+  // constant-mu geodesics: vertical half-lines mu = c, y in (0, inf)
+  for (i = 0; i < muVals.length; i++) {
+    pts = [];
+    for (j = 0; j <= 160; j++) {
+      var y = 0.004 * Math.pow(250 / 0.004, j / 160);  // geometric spacing toward boundary
+      pts.push({ re: muVals[i], im: y });
+    }
+    var pm = polylineFrom(pts, "grid-mu", g);
+    pm.setAttribute("stroke", "#1e3a37");
+    pm.setAttribute("stroke-width", 1);
+  }
+  // constant-sigma horocycles: horizontal lines y = sqrt(2)*sigma
+  for (i = 0; i < sigVals.length; i++) {
+    pts = [];
+    var yy = SQRT2 * sigVals[i];
+    for (j = 0; j <= 240; j++) {
+      var x = -40 + 80 * j / 240;
+      pts.push({ re: x, im: yy });
+    }
+    var p = polylineFrom(pts, "grid-sig", g);
+    p.setAttribute("stroke", "#26443f");
+    p.setAttribute("stroke-width", 1);
+  }
+
+  // labels: mu values on the sigma=1 horocircle, sigma values on the mu=0 diameter
+  for (i = 0; i < muVals.length; i++) {
+    z = { re: muVals[i], im: SQRT2 };                 // intersection with sigma = 1
+    var s = toScreen(phi(z));
+    var t = el("text", { x: s.x, y: s.y + 16, "text-anchor": "middle", "class": "grid-label" }, g);
+    t.textContent = "\u03bc=" + muVals[i];
+  }
+  for (i = 0; i < sigVals.length; i++) {
+    z = { re: 0, im: SQRT2 * sigVals[i] };            // intersection with mu = 0
+    var s2 = toScreen(phi(z));
+    var t2 = el("text", { x: s2.x + 5, y: s2.y - 7, "class": "grid-label" }, g);
+    t2.textContent = "\u03c3=" + sigVals[i];
+  }
+
+  // annotations
+  var a1 = el("text", { x: CX + R + 8, y: CY + 4, "class": "anno" }, g);
+  a1.textContent = "\u03bc \u2192 \u00b1\u221e";
+  var a2 = el("text", { x: CX - R * 0.68, y: CY + R * 0.88, "class": "anno", "text-anchor": "middle" }, g);
+  a2.textContent = "\u03c3 \u2192 0  (precision \u2192 \u221e)";
+}
+
+// ---------- geodesic between two half-plane points ----------
+function geoArc(z1, z2, N) {
+  N = N || 800;
+  var pts = [];
+  var x1 = z1.re, y1 = z1.im, x2 = z2.re, y2 = z2.im;
+  if (Math.abs(x1 - x2) < 1e-9) {                       // vertical geodesic
+    for (var i = 0; i <= N; i++) pts.push({ re: x1, im: y1 + (y2 - y1) * i / N });
+    return pts;
+  }
+  var a = (x1 * x1 - x2 * x2 + y1 * y1 - y2 * y2) / (2 * (x1 - x2));
+  var r = Math.hypot(x1 - a, y1);
+  var th1 = Math.atan2(y1, x1 - a), th2 = Math.atan2(y2, x2 - a);
+  function sweep(from, to) {
+    var d = (to - from) % (2 * Math.PI); if (d < 0) d += 2 * Math.PI; return d;
+  }
+  function sample(from, d) {
+    var out = [];
+    for (var i = 0; i <= N; i++) {
+      var th = from + d * i / N;
+      out.push({ re: a + r * Math.cos(th), im: r * Math.sin(th) });
+    }
+    return out;
+  }
+  var dCCW = sweep(th1, th2);
+  // the geodesic segment is the sub-arc inside the upper half-plane
+  return (dCCW < Math.PI) ? sample(th1, dCCW) : sample(th2, 2 * Math.PI - dCCW);
+}
+
+// Fisher-Rao length of a sampled path: ds = sqrt(dmu^2 + 2 dsig^2)/sigma
+function fisherCumLengths(pts) {
+  var cum = [0];
+  for (var i = 1; i < pts.length; i++) {
+    var dm = pts[i].re - pts[i - 1].re;
+    var dy = pts[i].im - pts[i - 1].im;
+    var sig = 0.5 * (pts[i].im + pts[i - 1].im) / SQRT2;
+    cum.push(cum[i - 1] + Math.hypot(dm, dy / SQRT2) / sig);
+  }
+  return cum;
+}
+function midpointOf(pts) {
+  var cum = fisherCumLengths(pts);
+  var half = cum[cum.length - 1] / 2;
+  var lo = 0, hi = cum.length - 1;
+  while (hi - lo > 1) {
+    var mid = (lo + hi) >> 1;
+    if (cum[mid] < half) lo = mid; else hi = mid;
+  }
+  var f = (cum[hi] - cum[lo]) > 0 ? (half - cum[lo]) / (cum[hi] - cum[lo]) : 0;
+  return {
+    re: pts[lo].re + f * (pts[hi].re - pts[lo].re),
+    im: pts[lo].im + f * (pts[hi].im - pts[lo].im),
+    total: cum[cum.length - 1]
+  };
+}
+
+// KL(N(m1,s1) || N(m2,s2))
+function kl(m1, s1, m2, s2) {
+  return Math.log(s2 / s1) + (s1 * s1 + (m1 - m2) * (m1 - m2)) / (2 * s2 * s2) - 0.5;
+}
+function fmt(x) { return (Math.abs(x) < 5e-4 ? 0 : x).toFixed(3); }
+
+// ---------- state & rendering ----------
+var defaultW1 = phi({ re: 0, im: SQRT2 });            // N(0, 1)
+var defaultW2 = phi({ re: 2, im: SQRT2 * 0.5 });      // N(2, 0.5^2)
+var w1 = { re: defaultW1.re, im: defaultW1.im };
+var w2 = { re: defaultW2.re, im: defaultW2.im };
+var dragTarget = null;
+
+var handleG = document.getElementById("handleG");
+var dynG = document.getElementById("dynG");
+
+function makeHandle(color, label) {
+  var g = el("g", {}, handleG);
+  el("circle", { r: 10, fill: color, stroke: "#04090a", "stroke-width": 2, cursor: "grab" }, g);
+  var t = el("text", { "class": "plabel", fill: color, dx: 14, dy: -10 }, g);
+  t.textContent = label;
+  return g;
+}
+var h1 = makeHandle("#4de8dc", "P\u2081");
+var h2 = makeHandle("#f2f7f6", "P\u2082");
+
+function placeHandle(g, w) {
+  var s = toScreen(w);
+  g.setAttribute("transform", "translate(" + s.x + "," + s.y + ")");
+}
+
+function update() {
+  // clear dynamic layer
+  while (dynG.firstChild) dynG.removeChild(dynG.firstChild);
+
+  var z1 = invphi(w1), z2 = invphi(w2);
+  var mu1 = z1.re, sig1 = z1.im / SQRT2;
+  var mu2 = z2.re, sig2 = z2.im / SQRT2;
+
+  // geodesic + midpoint (only if points are distinct enough)
+  var same = Math.abs(w1.re - w2.re) < 1e-6 && Math.abs(w1.im - w2.im) < 1e-6;
+  var mid = null, totalLen = 0;
+  if (!same) {
+    var arc = geoArc(z1, z2, 900);
+    var gp = polylineFrom(arc, "geo", dynG);
+    gp.setAttribute("stroke", "#e0a44c");
+    gp.setAttribute("stroke-width", 2.2);
+    mid = midpointOf(arc);
+    totalLen = mid.total;
+    // midpoint diamond
+    var sm = toScreen(phi({ re: mid.re, im: mid.im }));
+    el("path", {
+      d: "M" + sm.x + " " + (sm.y - 7) + " L" + (sm.x + 7) + " " + sm.y +
+         " L" + sm.x + " " + (sm.y + 7) + " L" + (sm.x - 7) + " " + sm.y + " Z",
+      fill: "#e0a44c", stroke: "#04090a", "stroke-width": 1.5
+    }, dynG);
+    var mt = el("text", { x: sm.x + 11, y: sm.y - 9, "class": "plabel", fill: "#e0a44c" }, dynG);
+    mt.textContent = "M";
+  }
+
+  // density mixture (normalised geometric mean of the two densities)
+  var mixOn = document.getElementById("mixToggle").checked;
+  var l1 = 1 / (sig1 * sig1), l2 = 1 / (sig2 * sig2);
+  var muMix = (l1 * mu1 + l2 * mu2) / (l1 + l2);
+  var sigMix = 1 / Math.sqrt(l1 + l2);
+  document.getElementById("mixCard").style.display = mixOn ? "" : "none";
+  if (mixOn) {
+    var smx = toScreen(phi({ re: muMix, im: SQRT2 * sigMix }));
+    el("circle", {
+      cx: smx.x, cy: smx.y, r: 6, fill: "none",
+      stroke: "#cfe5e1", "stroke-width": 2, "stroke-dasharray": "3 2"
+    }, dynG);
+    var mx = el("text", { x: smx.x + 10, y: smx.y + 14, "class": "plabel", fill: "#cfe5e1" }, dynG);
+    mx.textContent = "mix";
+  }
+
+  // handles on top
+  placeHandle(h1, w1);
+  placeHandle(h2, w2);
+
+  // readouts
+  document.getElementById("mu1").textContent = fmt(mu1);
+  document.getElementById("sig1").textContent = fmt(sig1);
+  document.getElementById("lam1").textContent = l1.toFixed(3);
+  document.getElementById("mu2").textContent = fmt(mu2);
+  document.getElementById("sig2").textContent = fmt(sig2);
+  document.getElementById("lam2").textContent = l2.toFixed(3);
+  document.getElementById("kl12").textContent = fmt(kl(mu1, sig1, mu2, sig2));
+  document.getElementById("kl21").textContent = fmt(kl(mu2, sig2, mu1, sig1));
+  document.getElementById("dist").textContent = same ? "0" : fmt(totalLen);
+  if (mid) {
+    document.getElementById("muM").textContent = fmt(mid.re);
+    document.getElementById("sigM").textContent = fmt(mid.im / SQRT2);
+  } else {
+    document.getElementById("muM").textContent = "\u2013";
+    document.getElementById("sigM").textContent = "\u2013";
+  }
+  document.getElementById("muMix").textContent = fmt(muMix);
+  document.getElementById("sigMix").textContent = fmt(sigMix);
+}
+
+// ---------- dragging ----------
+function svgPointFromEvent(e) {
+  var rect = svg.getBoundingClientRect();
+  var scaleX = 620 / rect.width, scaleY = 580 / rect.height;
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY
+  };
+}
+function wFromEvent(e) {
+  var p = svgPointFromEvent(e);
+  var w = { re: (p.x - CX) / R, im: (CY - p.y) / R };
+  var m = Math.hypot(w.re, w.im);
+  var maxR = 0.96;
+  if (m > maxR) { w.re *= maxR / m; w.im *= maxR / m; }
+  return w;
+}
+function attachDrag(handle, getW, setW) {
+  handle.addEventListener("pointerdown", function (e) {
+    dragTarget = setW;
+    handle.firstChild.setAttribute("cursor", "grabbing");
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  handle.addEventListener("pointermove", function (e) {
+    if (dragTarget === setW) { setW(wFromEvent(e)); update(); }
+  });
+  handle.addEventListener("pointerup", function (e) {
+    if (dragTarget === setW) { dragTarget = null; handle.firstChild.setAttribute("cursor", "grab"); }
+  });
+}
+attachDrag(h1, function () { return w1; }, function (w) { w1 = w; });
+attachDrag(h2, function () { return w2; }, function (w) { w2 = w; });
+
+document.getElementById("mixToggle").addEventListener("change", update);
+document.getElementById("resetBtn").addEventListener("click", function () {
+  w1 = { re: defaultW1.re, im: defaultW1.im };
+  w2 = { re: defaultW2.re, im: defaultW2.im };
+  update();
+});
+
+// test hook for verification
+window.__ig = {
+  get w1() { return w1; }, get w2() { return w2; },
+  setW1: function (w) { w1 = w; update(); },
+  setW2: function (w) { w2 = w; update(); },
+  phi: phi, invphi: invphi
+};
+
+drawGrid();
+update();
+</script>
+</body>
+</html>
