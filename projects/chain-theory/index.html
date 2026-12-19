@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain theory: looking for amplituhedra and QFT | Soliton Maths</title>
+<meta name="description" content="A close reading of Wissner-Gross's Chain Theory: can amplituhedra, quantum field theory or spacetime be found in it? A research project by Tom Davis.">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="Soliton Maths logo">soliton maths</a>
+  <a href="../../index.html#research">Research</a>
+  <a href="../../index.html#projects">Projects</a>
+  <a href="../../index.html#interests">Interests</a>
+  <a href="../../index.html#links">Links</a>
+</nav>
+
+<div class="wrap project">
+
+<header class="hero" style="padding-bottom:0.6rem;">
+  <div class="hero-text">
+    <p class="kicker">Project &middot; quantum gravity</p>
+    <h1 style="font-size:2rem;">Chain theory: looking for amplituhedra, QFT and spacetime</h1>
+    <p class="tagline">Chain theory builds physics from a finite network of entangled qudit pairs.
+    I love the idea, it from bit made literal. I went looking for the structures I know from
+    particle physics. I don't think they are there yet, but I would love to be wrong.</p>
+    <span class="status">status: reading done &middot; waiting on the author's code &middot; Dec 2026</span>
+  </div>
+</header>
+
+<section id="idea">
+  <h2>The question</h2>
+  <p>In October 2026 Alex Wissner-Gross announced Chain Theory: a Letter deriving a candidate for the
+  fine-structure constant from entangled qudits, and a 754-page working compendium. Physics is built
+  from a finite network of maximally entangled qudit pairs, with no fields and no background spacetime.</p>
+  <p>Arkani-Hamed and Trnka's <a href="https://arxiv.org/abs/1312.2007">amplituhedron</a> also strips
+  away fields and particles, computing scattering amplitudes from positive geometry alone. Both keep
+  only geometry and combinatorics. So the starting question was whether amplituhedra could arise
+  naturally from chain theory and bridge it to particle dynamics, and when that looked unlikely,
+  whether quantum field theory is in there at all.</p>
+</section>
+
+<section id="contact">
+  <h2>Where the two genuinely touch</h2>
+  <p>The overlap is real, not metaphorical. Links are partial isometries, i.e. points of a
+  Grassmannian; joins are index contractions, much like the amplituhedron's Y = C&middot;Z. The strand
+  picture is a positive path sum on a graph, the same arena as plabic graphs. Positivity does real
+  work in both, and both live at the level of amplitudes rather than probabilities.</p>
+</section>
+
+<section id="results">
+  <h2>What I found</h2>
+  <ul class="findings">
+    <li><strong>Amplituhedron: no.</strong> Chain theory keeps the combinatorial type of the objects a
+    positive Grassmannian is built from and drops every continuous coordinate: all phases are roots of
+    unity, the identification groups are finite, and the only holonomy is a &#8484;&#8322; parity on loops.
+    The decisive test is triangulation independence, the amplituhedron's signature. In the compendium a
+    face's flux is computed by fan-triangulating it, and the undecomposed loop gives a different answer
+    in 32,865 of 45,739 cases. The tropical fallback fails too: there is no cyclic order on external legs,
+    and the n-point readout is fully S<sub>n</sub>-symmetric. That is the photon situation, and QED has
+    no known positive geometry either, so this is consistent rather than damning.</li>
+    <li><strong>Quantum field theory: present as vocabulary, not as structure.</strong> The Letter says
+    the model constructs no propagator and no function of the momentum transfer. The perturbative series
+    stops at second order; the &ldquo;running&rdquo; of the coupling is a ratio at a passage count, not a
+    dependence on momentum, so there is no &beta;-function. The g&minus;2 chapter shows no digit of any
+    constant and does not exhibit Schwinger's &frac12;(&alpha;/&pi;). What is there is the
+    finite-dimensional quantum mechanics of a tensor network.</li>
+    <li><strong>Spacetime: undetermined.</strong> The compendium's own ball-growth census comes back
+    &ldquo;short&rdquo;: its webs have diameter at most 3, and the universe web has 444 sites at diameter
+    14, far too small to tell a flat continuum from a tree. The rule is also non-local (9 of 28 moves act
+    beyond any bounded neighbourhood) and non-confluent, which bodes poorly for emergent Lorentz
+    invariance whatever the dimension turns out to be.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>The experiment I want to run</h2>
+  <p>The honest route from a lattice of qubits to a quantum field theory is a scaling limit of a growing
+  web. The compendium's runs are breadth-first enumerations in which no web ever gets large, so the
+  experiment it poses can't yet be answered. Growing single long trajectories out to
+  10<sup>4</sup>&ndash;10<sup>6</sup> sites would give the volume growth V(r) at radii where an exponent
+  means something, and would test whether the 1/k falloff of its correlators is universal. My prior from
+  the shape of the rule is tree-like growth, which would make any hidden QFT a boundary theory on the
+  horizon web, not the bulk theory described.</p>
+  <p>Reimplementing the rule from the PDF isn't possible: the seed web, the move admission functions and
+  the caps are cited by hash from a repository that isn't public yet. I've asked the author for those
+  files in a comment on the <a href="https://theinnermostloop.substack.com/p/chain-theory">Chain Theory
+  announcement</a>, and offered to run the experiment in the open.</p>
+</section>
+
+<section id="method">
+  <h2>How the work was done</h2>
+  <p>I read the Letter and selected chapters of the 23 October 2026 compendium with Claude (Fable 5.1)
+  as a research assistant, chapter by chapter, with every claim tied to a chapter or theorem number.
+  Early overstatements were corrected and kept on the record rather than quietly dropped.
+  The write-up, the detailed findings and the comment to the author are in
+  <a href="https://github.com/tompdavis/chain-theory-calcs">tompdavis/chain-theory-calcs</a>.</p>
+</section>
+
+<section id="reading">
+  <h2>Sources</h2>
+  <ul class="plain">
+    <li>A. D. Wissner-Gross, <em>A Parameter-Free Candidate for the Fine-Structure Constant from
+    Entangled Qudits</em> (Letter) and <em>A Compendium of Preliminary Findings</em> (working draft,
+    23 October 2026).</li>
+    <li>My notes: <a href="https://github.com/tompdavis/chain-theory-calcs">github.com/tompdavis/chain-theory-calcs</a>.</li>
+    <li>N. Arkani-Hamed and J. Trnka, <em>The Amplituhedron</em>,
+    <a href="https://arxiv.org/abs/1312.2007">arXiv:1312.2007</a>.</li>
+  </ul>
+</section>
+
+<section id="related">
+  <h2>Related</h2>
+  <ul class="plain">
+    <li><a href="../null-cone/index.html">Null-cone</a> &mdash; the companion quantum gravity project</li>
+    <li><a href="../../index.html#research">Research overview</a></li>
+  </ul>
+</section>
+
+<footer>
+  <a href="../../index.html">&larr; back to Soliton Maths</a>
+</footer>
+
+</div>
+</body>
+</html>

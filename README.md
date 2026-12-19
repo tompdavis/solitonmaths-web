@@ -27,6 +27,12 @@ To use the real domain locally, add to your hosts file
 then serve on port 80 (`sudo python3 -m http.server 80`) and browse
 http://solitonmaths.co.uk.
 
+## Links
+
+Internal links point at `index.html` explicitly (e.g. `projects/null-cone/index.html`),
+so the site also works when the files are opened straight from disk (double-click
+`index.html`), not only through a web server.
+
 ## Editing
 
 The research-idea cards and interests list on `index.html` are marked with

@@ -11,8 +11,11 @@
 <body>
 
 <nav>
-  <a class="brand" href="."><img src="assets/logo.png" alt="Soliton Maths logo">soliton maths</a>
-  <a href="#research">Research ideas</a>
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Soliton Maths logo">soliton maths</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects</a>
+  <a href="#writing">Writing</a>
+  <a href="#video">Video</a>
   <a href="#interests">Interests</a>
   <a href="#links">Links</a>
 </nav>
@@ -31,9 +34,92 @@
 </header>
 
 <!-- ============================================================
-     RESEARCH IDEAS — edit the cards below with your own ideas.
+     RESEARCH — a short description of the research as a whole.
+     DRAFT: written from what is already on this site; rewrite freely.
      ============================================================ -->
 <section id="research">
+  <h2>Research</h2>
+  <div class="research-intro">
+    <p>I trained as a theoretical physicist and work as a quant, and most of what I
+    do sits where geometry, probability and physics meet. The same few structures
+    keep turning up: curved spaces of probability distributions, stochastic
+    calculus as a tool for asking how things change, and the nonlinear and
+    geometric ideas of mathematical physics.</p>
+    <div class="threads">
+      <div class="thread">
+        <h3>Geometry of uncertainty</h3>
+        <p>Information geometry: the Fisher&ndash;Rao metric as a working tool for
+        comparing models, starting with the
+        <a href="information-geometry/index.html">Poincar&eacute; disk of Gaussians</a>.</p>
+      </div>
+      <div class="thread">
+        <h3>Stochastic analysis for finance &amp; ML</h3>
+        <p>Malliavin weights for stable sensitivities, differentiable machine
+        learning, and Hermite expansions for densities and prices.</p>
+      </div>
+      <div class="thread side">
+        <h3>On the side: foundations of physics</h3>
+        <p>A hobby rather than the day job: reading and testing new approaches to
+        quantum gravity, in <a href="projects/chain-theory/index.html">chain theory</a>
+        and <a href="projects/null-cone/index.html">null-cone</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS — each card links to its own page under projects/.
+     ============================================================ -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+
+    <a class="card card-link" href="information-geometry/index.html">
+      <h3>Poincar&eacute; disk of Gaussians</h3>
+      <p>Interactive demo: drag two Gaussians around the hyperbolic disk and see
+      the Fisher&ndash;Rao geodesic, its midpoint and the KL divergences.</p>
+      <span class="tag">interactive &middot; information geometry</span>
+    </a>
+
+    <a class="card card-link" href="continued-fractions/index.html">
+      <h3>Sunflowers &amp; continued fractions</h3>
+      <p>Interactive: grow a sunflower from any turning angle and read off its
+      continued fraction. Fractions make spokes; the golden ratio, the most
+      irrational number, packs seeds best.</p>
+      <span class="tag">interactive &middot; number theory</span>
+    </a>
+
+    <a class="card card-link" href="analemma/index.html">
+      <h3>The analemma of an invented world</h3>
+      <p>Interactive: change a planet's tilt, its orbital eccentricity and your
+      latitude, and watch the figure-eight the noon Sun traces over a year.</p>
+      <span class="tag">interactive &middot; astronomy</span>
+    </a>
+
+    <a class="card card-link" href="projects/chain-theory/index.html">
+      <h3>Chain theory</h3>
+      <p>Can amplituhedra, quantum field theory or spacetime be found in
+      Wissner-Gross's it-from-bit Chain Theory? A close reading of the
+      compendium, and the scaling experiment it still needs.</p>
+      <span class="tag">quantum gravity &middot; side project</span>
+    </a>
+
+    <a class="card card-link" href="projects/null-cone/index.html">
+      <h3>Null-cone</h3>
+      <p>Does adding a photon to Chandrasekaran's null-cone quantization of
+      gravity reproduce Sen's logarithmic correction to black hole entropy?
+      So far: a conditional yes, with one open question.</p>
+      <span class="tag">quantum gravity &middot; side project</span>
+    </a>
+
+
+  </div>
+</section>
+
+<!-- ============================================================
+     RESEARCH IDEAS — edit the cards below with your own ideas.
+     ============================================================ -->
+<section id="ideas">
   <h2>Research ideas</h2>
   <div class="cards">
 
@@ -58,18 +144,125 @@
       <h3>Information geometry of statistical manifolds</h3>
       <p>The Fisher&ndash;Rao metric as a practical tool for comparing probability
       models. First stop: the Gaussian family as a Poincar&eacute; disk —
-      <a href="information-geometry/">interactive demo &rarr;</a></p>
+      <a href="information-geometry/index.html">interactive demo &rarr;</a></p>
       <span class="tag">geometry of statistics</span>
     </div>
 
-    <div class="card">
-      <h3>Solitons, integrable systems &amp; markets</h3>
-      <p>Nonlinear-wave mathematics as structure for modelling: solitons,
-      conservation laws, and what integrability does and does not buy you
-      in a financial context.</p>
-      <span class="tag">mathematical physics</span>
-    </div>
+  </div>
+</section>
 
+<!-- ============================================================
+     WRITING — Substack posts, oldest first. Each has theme tags;
+     the chips filter the list (script at the bottom of the page).
+     ============================================================ -->
+<section id="writing">
+  <h2>Writing</h2>
+  <p class="section-lede">Essays from <a href="https://solitonmaths.substack.com">Soliton on Substack</a>,
+  where physics and mathematics meet AI, markets and everyday life. Oldest first; pick a theme to filter.</p>
+  <div class="chips">
+    <button type="button" class="chip active" data-tag="">all</button>
+    <button type="button" class="chip" data-tag="markets">markets</button>
+    <button type="button" class="chip" data-tag="ai-and-society">AI &amp; society</button>
+    <button type="button" class="chip" data-tag="working-with-ai">working with AI</button>
+    <button type="button" class="chip" data-tag="geometry">geometry</button>
+    <button type="button" class="chip" data-tag="physics-as-metaphor">physics as metaphor</button>
+    <button type="button" class="chip" data-tag="history">history</button>
+    <button type="button" class="chip" data-tag="agents">agents</button>
+    <button type="button" class="chip" data-tag="entropy">entropy</button>
+    <button type="button" class="chip" data-tag="mathematics">mathematics</button>
+  </div>
+  <ol class="posts">
+    <li class="post" data-tags="markets ai-and-society">
+      <div class="post-head"><time datetime="2026-02-15">15 Feb 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/software-moats-ai-disruption">The Moat is Breached &mdash; To the Keep</a></div>
+      <p>When an AI legal assistant knocked a fifth off software stocks in a week, the press reached for the newspaper analogy. I argue it is instructive but imprecise: the code was only ever the castle wall. What survives is the keep, and I count four of them: proprietary data, legal and regulatory frameworks, network effects, and institutional cognition. Pure workflow tools are right to be scared; data and infrastructure businesses may find the breach clarifies their value.</p>
+      <div class="post-tags"><span class="tag" data-tag="markets">markets</span> <span class="tag" data-tag="ai-and-society">AI &amp; society</span></div>
+    </li>
+    <li class="post" data-tags="working-with-ai">
+      <div class="post-head"><time datetime="2026-02-19">19 Feb 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/from-qbasic-to-claude-a-skeptics">From QBasic to Claude: A Skeptic's Four-Month Conversion</a></div>
+      <p>How a one-minute snake game turned an AI sceptic into a believer. Through projects at work and at home, from portfolio analytics to a research assistant for this newsletter, the lesson is that AI moves the bottleneck in software from writing code to knowing what to build and judging whether the result is right, which makes domain expertise worth more, not less.</p>
+      <div class="post-tags"><span class="tag" data-tag="working-with-ai">working with AI</span></div>
+    </li>
+    <li class="post" data-tags="geometry ai-and-society">
+      <div class="post-head"><time datetime="2026-02-26">26 Feb 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/twenty-questions-and-the-shape-of">Twenty Questions and the Shape of Knowledge</a></div>
+      <p>What Escher, Einstein and your LLM have in common. A game of twenty questions is a path through a space of probability distributions, and that space is curved: the information geometry behind the <a href="information-geometry/index.html">Poincar&eacute; disk demo</a>. Hierarchies of concepts fit hyperbolic space naturally, which raises the question of why language models still learn in flat space.</p>
+      <div class="post-tags"><span class="tag" data-tag="geometry">geometry</span> <span class="tag" data-tag="ai-and-society">AI &amp; society</span></div>
+    </li>
+    <li class="post" data-tags="physics-as-metaphor ai-and-society history">
+      <div class="post-head"><time datetime="2026-03-04">4 Mar 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-soliton-of-ai-disruption">The Soliton of AI Disruption</a></div>
+      <p>A soliton is a wave that keeps its shape. ChatGPT's record adoption looks unprecedented until you notice it rode thirty years of internet infrastructure: a new wave travelling on a carrier wave we had already built. The open question is whether a society still turbulent from the last wave can hold its shape through this one.</p>
+      <div class="post-tags"><span class="tag" data-tag="physics-as-metaphor">physics as metaphor</span> <span class="tag" data-tag="ai-and-society">AI &amp; society</span> <span class="tag" data-tag="history">history</span></div>
+    </li>
+    <li class="post" data-tags="working-with-ai history">
+      <div class="post-head"><time datetime="2026-03-12">12 Mar 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-creole-generation">The Creole Generation</a></div>
+      <p>Every new medium passes through a pidgin stage, where adults map old habits onto it, before a generation raised inside it turns it into a creole with its own grammar: Nicaraguan sign language, television after radio, MTV. Today's adults use AI as a productivity tool; their children treat it as part of thinking. We may be the last pidgin generation.</p>
+      <div class="post-tags"><span class="tag" data-tag="working-with-ai">working with AI</span> <span class="tag" data-tag="history">history</span></div>
+    </li>
+    <li class="post" data-tags="working-with-ai agents">
+      <div class="post-head"><time datetime="2026-04-03">3 Apr 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-persistence-of-ai-memory">The Persistence of AI Memory</a></div>
+      <p>Agents forget, and that caps how useful they can be. This post introduces Mnemo, an agent memory system that breaks conversations into typed atoms with Bayesian confidence, and its 82% on the LoCoMo long-term memory benchmark, with the best multi-hop score of the systems listed. The argument: memory is a knowledge-graph problem, not just retrieval.</p>
+      <div class="post-tags"><span class="tag" data-tag="working-with-ai">working with AI</span> <span class="tag" data-tag="agents">agents</span></div>
+    </li>
+    <li class="post" data-tags="entropy physics-as-metaphor">
+      <div class="post-head"><time datetime="2026-04-13">13 Apr 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-entropic-theory-of-happiness">The Entropic Theory of Happiness</a></div>
+      <p>Happiness as the number of futures you can see from where you stand. Starting from Wissner-Gross and Freer's causal entropic forces, the essay makes this precise with three dials: the space of possible paths, how far ahead you can see, and your capacity to act. Unhappiness tends to be one of them collapsing, and action is how you turn paralysing optionality into a trajectory.</p>
+      <div class="post-tags"><span class="tag" data-tag="entropy">entropy</span> <span class="tag" data-tag="physics-as-metaphor">physics as metaphor</span></div>
+    </li>
+    <li class="post" data-tags="physics-as-metaphor working-with-ai agents">
+      <div class="post-head"><time datetime="2026-05-06">6 May 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-coherent-cavity">The Coherent Cavity</a></div>
+      <p>Collaborating with an AI works like a laser. The model is the gain medium, your follow-up questions are the pump, your judgment is the mirror, and coherence is a threshold phenomenon: nothing, nothing, then everything. Agent harnesses are cavity engineering, and like lasers, agents are dangerous because they are coherent. Coherence is cheap; the cavity is the hard part.</p>
+      <div class="post-tags"><span class="tag" data-tag="physics-as-metaphor">physics as metaphor</span> <span class="tag" data-tag="working-with-ai">working with AI</span> <span class="tag" data-tag="agents">agents</span></div>
+    </li>
+    <li class="post" data-tags="ai-and-society history entropy">
+      <div class="post-head"><time datetime="2026-06-15">15 Jun 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/the-entropic-empire">The Entropic Empire</a></div>
+      <p>The June 2026 export-control directive on frontier models, read as the latest round of an old fight over strategic infrastructure: railroads and the ICC, electric utilities and the Federal Power Act, the nuclear programme. Frontier AI rests on statistical mechanics, from Gibbs to the softmax, and this time the state cannot simply build its own. The vehicles will dissolve; the physics and the infrastructure will outlast them.</p>
+      <div class="post-tags"><span class="tag" data-tag="ai-and-society">AI &amp; society</span> <span class="tag" data-tag="history">history</span> <span class="tag" data-tag="entropy">entropy</span></div>
+    </li>
+    <li class="post" data-tags="agents physics-as-metaphor history">
+      <div class="post-head"><time datetime="2026-09-10">10 Sep 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/built-to-code">Built to Code</a></div>
+      <p>Vancouver's leaky condos passed every inspection and rotted anyway, because the code's model of the rain was wrong. Water, slime mould and AI agents all find the crack in a system that follows the rules. The fix for buildings was a rainscreen that drains failure safely, and the same idea for AI means monitoring, revocable permissions and rate limits rather than sealed boxes and one-off evaluations.</p>
+      <div class="post-tags"><span class="tag" data-tag="agents">agents</span> <span class="tag" data-tag="physics-as-metaphor">physics as metaphor</span> <span class="tag" data-tag="history">history</span></div>
+    </li>
+    <li class="post" data-tags="mathematics ai-and-society">
+      <div class="post-head"><time datetime="2026-12-03">3 Dec 2026</time>
+      <a class="post-title" href="https://solitonmaths.substack.com/p/keepers-of-the-flame">Keepers of the Flame</a></div>
+      <p>Mathematics after the Riemann proof, in conversation with the mathematician Eugenie Hunsicker. AI has taken over the proof-finding part of pure mathematics, but mathematics still matters for numeracy, for the toolkit other fields depend on, and for teaching people to think. The community should reward exposition, good questions and understanding as much as being first, and the keepers of the flame will have more to do, not less.</p>
+      <div class="post-tags"><span class="tag" data-tag="mathematics">mathematics</span> <span class="tag" data-tag="ai-and-society">AI &amp; society</span></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================
+     VIDEO — YouTube.
+     ============================================================ -->
+<section id="video">
+  <h2>Video</h2>
+  <div class="video">
+    <a class="video-thumb" href="https://www.youtube.com/watch?v=YEG3IhFEgHw">
+      <img src="https://i.ytimg.com/vi/YEG3IhFEgHw/hqdefault.jpg" alt="Is Irrationality Beautiful? video thumbnail" loading="lazy">
+      <span class="play" aria-hidden="true">&#9654;</span>
+    </a>
+    <div class="video-text">
+      <h3><a href="https://www.youtube.com/watch?v=YEG3IhFEgHw">Is Irrationality Beautiful?</a></h3>
+      <p class="note">August 2025 &middot; 9 minutes &middot; Summer of Math Exposition</p>
+      <p>What connects the Parthenon to sunflowers and the Mona Lisa, and why was the
+      interval that splits the octave called the devil in music? The video follows
+      irrational numbers from the Pythagoreans to jazz and modern art, and uses
+      continued fractions to make &ldquo;how irrational is a number?&rdquo; a precise
+      question. That leads to the most irrational number of all, the golden ratio, and to
+      the claim that these numbers are not diabolical but carry an intrinsic beauty.</p>
+      <div class="post-tags"><span class="tag">continued fractions</span> <span class="tag">history</span> <span class="tag">music &amp; art</span></div>
+      <p style="margin-top:0.9rem;"><a href="continued-fractions/index.html">Try the companion interactive: sunflowers and the most irrational number &rarr;</a></p>
+    </div>
   </div>
 </section>
 
@@ -82,7 +275,7 @@
     <li class="featured">
       <div class="name">Information geometry</div>
       <div class="desc">Fisher&ndash;Rao geometry of probability distributions.
-      <a href="information-geometry/">Interactive Poincar&eacute; disk for Gaussian
+      <a href="information-geometry/index.html">Interactive Poincar&eacute; disk for Gaussian
       distributions &rarr;</a> — two movable points, constant-&mu; and constant-&sigma;
       grid lines, geodesics, KL divergence and midpoints.</div>
     </li>
@@ -106,6 +299,12 @@
       <div class="desc">Differentiable methods, model risk, and what statistics
       can say about markets.</div>
     </li>
+    <li>
+      <div class="name">Quantum gravity</div>
+      <div class="desc">A side interest, with two projects:
+      <a href="projects/chain-theory/index.html">chain theory</a> and
+      <a href="projects/null-cone/index.html">null-cone</a>.</div>
+    </li>
   </ul>
 </section>
 
@@ -118,6 +317,7 @@
     <a class="btn" href="https://solitonmaths.substack.com">Substack — solitonmaths.substack.com</a>
     <a class="btn" href="https://www.youtube.com/@soliton-maths">YouTube — @soliton-maths</a>
     <a class="btn" href="https://github.com/tompdavis">GitHub — tompdavis</a>
+    <a class="btn" href="https://rexword.net">Crosswords — rexword.net</a>
   </div>
 
   <div class="brand-in-wild">
@@ -153,10 +353,26 @@
 </section>
 
 <footer>
-  Soliton Maths &middot; <span class="mono">solitonmaths.co.uk</span> &middot;
-  local build &middot; <span class="note">edit the HTML files to make this yours</span>
+  Soliton Maths &middot; <span class="mono">solitonmaths.co.uk</span> &middot; &copy; 2026 Tom Davis
 </footer>
 
 </div>
+<script>
+// Writing: filter posts by theme tag (chips or a tag on any post).
+(function () {
+  var chips = document.querySelectorAll('#writing .chip');
+  var posts = document.querySelectorAll('#writing .post');
+  function show(tag) {
+    chips.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-tag') === tag); });
+    posts.forEach(function (p) {
+      p.style.display = (!tag || (' ' + p.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') >= 0) ? '' : 'none';
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-tag')); }); });
+  document.querySelectorAll('#writing .post .tag').forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-tag')); });
+  });
+})();
+</script>
 </body>
 </html>
