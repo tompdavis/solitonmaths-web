@@ -51,7 +51,9 @@ geometric mean √(p₁p₂) is shown separately and generally lies off the geod
 ## Hosting (GitHub Pages)
 
 The site is plain static files, so GitHub Pages can serve it straight from `main`.
-`CNAME` (solitonmaths.co.uk) and `.nojekyll` are already in the repo.
+`.nojekyll` is in the repo. Until the domain is bought the site lives at
+https://tompdavis.github.io/solitonmaths-web/. When you buy solitonmaths.co.uk, add a `CNAME`
+file containing `solitonmaths.co.uk` (or set the custom domain in Settings -> Pages).
 
 1. Push `main` to github.com/tompdavis/solitonmaths-web.
 2. Repo Settings -> Pages -> Source: Deploy from a branch, `main`, folder `/ (root)`.
