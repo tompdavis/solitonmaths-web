@@ -176,3 +176,16 @@ ol.posts { list-style: none; margin: 0; padding: 0; }
 .video-text h3 { margin: 0 0 0.2rem; }
 .video-text h3 a { color: var(--text); }
 .video-text p { color: var(--muted); }
+
+/* small screens */
+header.hero .hero-scifi { max-width: 100%; }
+@media (max-width: 640px) {
+  nav { flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.5rem 1rem; }
+  nav .brand { flex-basis: 100%; }
+  nav a:not(.brand) { font-size: 0.9rem; }
+  .wrap { padding: 0 1rem 3rem; }
+  header.hero { padding-top: 1.6rem; gap: 1.2rem; }
+  header.hero h1 { font-size: 2rem; }
+  header.hero .hero-logo { height: 72px; }
+  header.hero .hero-scifi { flex-basis: 100%; }
+}
