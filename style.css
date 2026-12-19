@@ -209,3 +209,4 @@ ul.early time { display: inline-block; min-width: 7rem; color: var(--muted); fon
 .card.coming h3 { margin: 0.6rem 0 0.4rem; }
 .about p { color: var(--muted); max-width: 46rem; }
 .about .contact { color: var(--text); }
+.video + .video { margin-top: 2.2rem; }
