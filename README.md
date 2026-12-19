@@ -48,3 +48,14 @@ map w = (z − i)/(z + i), z = μ + iy, gives the Poincaré disk. Boundary =
 perpendicular to the boundary; constant-σ lines are horocycles. The displayed
 midpoint is the true half-arc-length (Fisher) midpoint; the normalised
 geometric mean √(p₁p₂) is shown separately and generally lies off the geodesic.
+## Hosting (GitHub Pages)
+
+The site is plain static files, so GitHub Pages can serve it straight from `main`.
+`CNAME` (solitonmaths.co.uk) and `.nojekyll` are already in the repo.
+
+1. Push `main` to github.com/tompdavis/solitonmaths-web.
+2. Repo Settings -> Pages -> Source: Deploy from a branch, `main`, folder `/ (root)`.
+3. At your domain registrar, point solitonmaths.co.uk at GitHub Pages:
+   A records to 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153,
+   and a CNAME record for `www` to `tompdavis.github.io`.
+4. Back in Settings -> Pages, tick "Enforce HTTPS" once the certificate is issued.

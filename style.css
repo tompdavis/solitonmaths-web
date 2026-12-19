@@ -189,3 +189,23 @@ header.hero .hero-scifi { max-width: 100%; }
   header.hero .hero-logo { height: 72px; }
   header.hero .hero-scifi { flex-basis: 100%; }
 }
+
+/* publications & about */
+h3.pub-group { font-size: 1rem; color: var(--accent2); margin: 1.2rem 0 0.5rem; }
+ul.pubs { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+ul.pubs li { display: flex; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+ul.pubs li:last-child { border-bottom: none; }
+.pub-year { flex: 0 0 3rem; color: var(--accent2); font-size: 0.88rem;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; padding-top: 0.1rem; }
+.pub-body { display: flex; flex-direction: column; }
+.pub-title { color: var(--text); font-size: 0.96rem; }
+.pub-venue { color: var(--muted); font-size: 0.88rem; }
+ul.early { list-style: none; margin: 0; padding: 0; }
+ul.early li { padding: 0.25rem 0; color: var(--text); font-size: 0.95rem; }
+ul.early time { display: inline-block; min-width: 7rem; color: var(--muted); font-size: 0.85rem;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+.card.coming { margin-top: 1.4rem; max-width: 52rem; }
+.card.coming .status { margin-top: 0; }
+.card.coming h3 { margin: 0.6rem 0 0.4rem; }
+.about p { color: var(--muted); max-width: 46rem; }
+.about .contact { color: var(--text); }
