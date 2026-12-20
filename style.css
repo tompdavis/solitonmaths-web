@@ -210,3 +210,9 @@ ul.early time { display: inline-block; min-width: 7rem; color: var(--muted); fon
 .about p { color: var(--muted); max-width: 46rem; }
 .about .contact { color: var(--text); }
 .video + .video { margin-top: 2.2rem; }
+
+/* Writing: summaries collapse to two lines; tap to expand. Publications: full list folded. */
+.post p.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.post p.clamp.open { display: block; -webkit-line-clamp: unset; }
+details.pubs-all { margin-top: 1.2rem; }
+details.pubs-all > summary { cursor: pointer; color: var(--accent2); font-weight: 600; margin-bottom: 0.6rem; }
