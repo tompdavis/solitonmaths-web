@@ -216,3 +216,4 @@ ul.early time { display: inline-block; min-width: 7rem; color: var(--muted); fon
 .post p.clamp.open { display: block; -webkit-line-clamp: unset; }
 details.pubs-all { margin-top: 1.2rem; }
 details.pubs-all > summary { cursor: pointer; color: var(--accent2); font-weight: 600; margin-bottom: 0.6rem; }
+.post-head .most-read { margin-left: 0.5rem; border-color: var(--accent); color: var(--accent); cursor: default; }
