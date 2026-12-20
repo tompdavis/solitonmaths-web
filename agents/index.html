@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents: Mnemo and Sampo | Soliton Maths</title>
+<meta name="description" content="Mnemo and Sampo: early realisations of what AI agents need. Persistent memory, a message bus, and a front door that lets the world wake an agent without handing it the keys. By Tom Davis.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Soliton Maths">
+<meta property="og:title" content="Agents: Mnemo and Sampo | Soliton Maths">
+<meta property="og:description" content="Early realisations of what AI agents need: memory, a way to talk, and a bounded way to be woken.">
+<meta property="og:url" content="https://solitonmaths.co.uk/agents/">
+<meta property="og:image" content="https://solitonmaths.co.uk/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .flow { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem;
+    white-space: pre; overflow-x: auto; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem; line-height: 1.5; }
+  .principles li { margin-bottom: 0.55rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../index.html"><img src="../assets/logo.webp" alt="Soliton Maths logo" width="41" height="32">soliton maths</a>
+  <a href="../index.html#research">Research</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#agents">Agents</a>
+  <a href="../index.html#publications">Publications</a>
+  <a href="../index.html#writing">Writing</a>
+  <a href="../index.html#video">Video</a>
+  <a href="../index.html#about">About</a>
+</nav>
+
+<div class="wrap project">
+
+<header class="hero" style="padding-bottom:0.6rem;">
+  <div class="hero-text">
+    <p class="kicker">Agents &middot; built 2026</p>
+    <h1 style="font-size:2rem;">Mnemo and Sampo: what agents turned out to need</h1>
+    <p class="tagline">I run a small household of AI agents. Building it taught me that a capable
+    model is the easy part. An agent also needs to remember, to talk to other agents, and to be
+    woken by the world without being handed the keys to it. Mnemo and Sampo are my early answers
+    to those needs.</p>
+    <span class="status">Mnemo: open source &middot; Sampo: in daily use, not yet public</span>
+  </div>
+</header>
+
+<section id="needs">
+  <h2>Three needs</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Memory</h3>
+      <p>Agents lose everything between sessions. Decisions, preferences and lessons learned have to
+      survive the context window, and be shared between agents on purpose rather than by accident.
+      <strong>Mnemo.</strong></p>
+    </div>
+    <div class="card">
+      <h3>A way to talk</h3>
+      <p>Agents with different jobs need to hand work to each other: messages that are claimed,
+      acknowledged, retried, and held for a human when they should be. <strong>Sampo.</strong></p>
+    </div>
+    <div class="card">
+      <h3>A front door</h3>
+      <p>The outside world (a crossword feed, my phone) needs to reach the agents, but what an event
+      is allowed to make an agent do must be decided by rules, not by the agent.
+      <strong>Sampo's door.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="mnemo">
+  <h2>Mnemo: persistent memory for agents</h2>
+  <p>Mnemo, built with a co-founder at Inforge, treats agent memory as a knowledge-graph problem
+  rather than a retrieval problem. Conversations are decomposed into typed memory
+  <em>atoms</em> (episodic, semantic and procedural), and each atom carries a Bayesian confidence
+  that strengthens or weakens as evidence accumulates, instead of memories simply piling up.
+  Recall ranks by similarity and confidence together, with temporal anchoring and domain tags.
+  Sharing between agents is explicit: the owner grants a capability, and nothing is shared by
+  default.</p>
+  <p>It is served over MCP and REST, with a Python client (<span class="mono">pip install mnemo-ai</span>).
+  On the LoCoMo long-conversation benchmark we report 82.1% overall, second among the published
+  systems we compared against, and 85.0% on multi-hop questions, the best of them. The benchmark
+  harness is public so the number can be checked.</p>
+  <div class="links-row" style="margin-top:1rem;">
+    <a class="btn" href="https://mnemo-ai.com">mnemo-ai.com</a>
+    <a class="btn" href="https://github.com/inforge-ai/mnemo-server">mnemo-server</a>
+    <a class="btn" href="https://github.com/inforge-ai/mnemo-client">mnemo-client</a>
+    <a class="btn" href="https://github.com/inforge-ai/locomo_bench">locomo_bench</a>
+    <a class="btn" href="https://solitonmaths.substack.com/p/the-persistence-of-ai-memory">The Persistence of AI Memory (essay)</a>
+  </div>
+</section>
+
+<section id="sampo">
+  <h2>Sampo: a message bus for a household of agents</h2>
+  <p>Sampo is the bus the agents talk over: a small FastAPI service on PostgreSQL with Valkey
+  streams, and an MCP server so any agent harness can use it. A message is addressed to an agent,
+  claimed, acknowledged and, if the claimant goes quiet, recovered and retried. Anything I want a
+  say in is <em>held</em>, and only reaches an agent after I press Approve. The agents themselves
+  run on <a href="https://github.com/inforge-ai/hermes-agent">our fork of the Hermes agent
+  harness</a>.</p>
+
+  <h3>From polling to waking</h3>
+  <p>The first version was the obvious one: every agent polled its inbox on a timer, every fifteen
+  minutes. It worked, but it was slow when something mattered and wasteful when nothing did, and
+  each poll could cost a model turn. The fix came from noticing that each agent's gateway is a
+  long-running service that can already start a turn on a signed webhook. Now a database trigger
+  fires the moment a message becomes visible to its recipient, a small waker process sends that
+  agent a <em>content-free</em> signed ping, and the agent reads its inbox through its own tools.
+  The ping carries no message text, so a forged or replayed ping can at worst make an agent look
+  at its own inbox. The timer survives, hourly, as a backstop.</p>
+  <div class="flow">message visible ─▶ database NOTIFY ─▶ waker ─▶ signed, content-free ping
+                                                        │
+                                                        ▼
+                      agent gateway ─▶ fixed prompt ─▶ agent reads inbox via its own tools</div>
+
+  <h3>The front door</h3>
+  <p>The crossword pipeline behind <a href="https://rexword.net">rexword.net</a> is what forced the
+  next step. Puzzles arrive from sources whose formats drift without warning, so the pipeline
+  occasionally breaks, and I wanted an agent to find out and fix it without my relaying the error
+  by hand. That needed a way for something <em>outside</em> the household to reach an agent. The
+  result is a separate service, the door: senders get a receipt, deterministic rules decide whether
+  each event is recorded, routed to an agent, parked for me, or rejected, and senders never learn
+  Sampo exists.</p>
+  <p>A crossword failure became the first and, for a while, only event allowed to make an agent
+  act. Everything else is held for approval. The agent that handles door events is limited by
+  capability rather than by instruction: it has Sampo's tools and nothing else, so it cannot post,
+  message or run anything it wasn't built to. There is a token budget too, of at most two model
+  turns a day in steady state.</p>
+
+  <h3 id="waking">Waking up with me</h3>
+  <p>My morning briefing used to run on a cron job at 6:30, whether or not I was awake, so on a
+  lie-in it was stale by the time I read it. Now my phone's sleep-tracking alarm app sends a
+  webhook when I dismiss the alarm. The door maps that to a single <span class="mono">awake</span>
+  event, accepts at most one a day, drops every other sleep event the app emits, and that event is
+  what starts my agent's morning schedule. The briefing is written for the moment I actually get
+  up, not for a clock.</p>
+</section>
+
+<section id="principles">
+  <h2>What I'd tell someone building their own</h2>
+  <ul class="principles">
+    <li><strong>Deterministic code first.</strong> No model in the door or the router. Models run
+    only where a rule says they should, so the cheap, predictable part stays cheap and predictable.</li>
+    <li><strong>Bound agents by capability, not instruction.</strong> An agent that is told not to do
+    something can still be talked into it; an agent without the tool cannot.</li>
+    <li><strong>Wake with a ping, not a payload.</strong> Keep content out of the trigger and let
+    the agent fetch it through its own, authenticated tools.</li>
+    <li><strong>Hold by default, act by exception.</strong> Decide in advance which events may cause
+    action, and make everything else wait for a human.</li>
+    <li><strong>Budget tokens like any other resource.</strong> Count model turns per outcome and
+    design the steady state to need very few.</li>
+  </ul>
+  <p>These are the same ideas as my essay <a href="https://solitonmaths.substack.com/p/built-to-code">Built
+  to Code</a>, which argues that AI needs monitoring, revocable permissions and rate limits rather
+  than sealed boxes. Sampo is where I try that in practice.</p>
+</section>
+
+<footer>
+  <a href="../index.html">&larr; back to Soliton Maths</a>
+</footer>
+
+</div>
+</body>
+</html>
