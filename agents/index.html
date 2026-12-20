@@ -95,48 +95,101 @@
 
 <section id="sampo">
   <h2>Sampo: a message bus for a household of agents</h2>
-  <p>Sampo is the bus the agents talk over: a small FastAPI service on PostgreSQL with Valkey
-  streams, and an MCP server so any agent harness can use it. A message is addressed to an agent,
-  claimed, acknowledged and, if the claimant goes quiet, recovered and retried. Anything I want a
-  say in is <em>held</em>, and only reaches an agent after I press Approve. The agents themselves
-  run on <a href="https://github.com/inforge-ai/hermes-agent">our fork of the Hermes agent
-  harness</a>. Sampo's code will be published soon.</p>
+  <p>Sampo is the bus my agents talk over: a small FastAPI service on PostgreSQL, with an MCP
+  server so any agent harness can use it. A message is addressed to an agent (or to me), and it
+  has a lifecycle: <strong>pending, claimed, then done or failed</strong>. An agent has to claim a
+  message before working on it, and it has to finish it with <span class="mono">done</span>, or
+  with <span class="mono">fail</span> and a reason. A claim nobody finishes times out after four
+  hours, and that is logged too, so a silently dropped job shows up as a failure, not as nothing.
+  The agents themselves run on <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>,
+  an open-source agent harness. Sampo's code will be published soon.</p>
+  <p>Messages come in four kinds: a <strong>report</strong> (context for later, or an action for
+  the recipient), a <strong>request</strong> (which takes exactly one reply), the
+  <strong>reply</strong>, and a <strong>correction</strong>. Around that sit the rules that make
+  it a consent desk and not just a queue: data classes, with sensitive ones refused between agents
+  unless I have granted a standing consent; a small budget per sender per day; capped threads; and
+  <strong>holds</strong>: anything marked always-hold waits for me to press Approve in a direct
+  message before it reaches its recipient.</p>
 
   <h3>From polling to waking</h3>
-  <p>The first version was the obvious one: every agent polled its inbox on a timer, every fifteen
-  minutes. It worked, but it was slow when something mattered and wasteful when nothing did, and
-  each poll could cost a model turn. The fix came from noticing that each agent's gateway is a
-  long-running service that can already start a turn on a signed webhook. Now a database trigger
-  fires the moment a message becomes visible to its recipient, a small waker process sends that
-  agent a <em>content-free</em> signed ping, and the agent reads its inbox through its own tools.
-  The ping carries no message text, so a forged or replayed ping can at worst make an agent look
-  at its own inbox. The timer survives, hourly, as a backstop.</p>
-  <div class="flow">message visible ─▶ database NOTIFY ─▶ waker ─▶ signed, content-free ping
+  <p>The first version was the obvious one: every agent polled its inbox every fifteen minutes.
+  That is slow when something matters and wasteful when nothing does, and each poll could cost a
+  model turn.</p>
+  <p>The fix came from noticing that each agent's gateway is already a long-running service that
+  can start a turn on a signed webhook. Now a database trigger fires the moment a message becomes
+  visible to its recipient. A small waker process hears it, folds any burst into one (a
+  thirty-second debounce), and sends the agent a <strong>signed, content-free ping</strong>. The
+  agent then reads its inbox through its own tools.</p>
+  <div class="flow">message visible ─▶ Postgres NOTIFY ─▶ waker ─▶ signed, content-free ping
                                                         │
                                                         ▼
-                      agent gateway ─▶ fixed prompt ─▶ agent reads inbox via its own tools</div>
+                    agent gateway ─▶ fixed prompt ─▶ agent reads its inbox with its own tools</div>
+  <p>Three details matter more than they look:</p>
+  <ul>
+    <li>The notification is sent on commit, so a send that is rolled back wakes nobody.</li>
+    <li>The ping carries no message text, so a forged or replayed ping can at worst make an agent
+    look at its own inbox.</li>
+    <li>There is a cap (six pings per agent per rolling hour) and a backstop: an hourly timer
+    still checks for anyone the waker missed, and if waking mail sits unclaimed for three of those
+    intervals I get a direct message.</li>
+  </ul>
+  <p>End to end, from a send to the agent finishing, takes about thirty-five seconds, thirty of
+  which are the debounce.</p>
 
   <h3>The front door</h3>
-  <p>The crossword pipeline behind <a href="https://rexword.net">rexword.net</a> is what forced the
-  next step. Puzzles arrive from sources whose formats drift without warning, so the pipeline
-  occasionally breaks, and I wanted an agent to find out and fix it without my relaying the error
-  by hand. That needed a way for something <em>outside</em> the household to reach an agent. The
-  result is a separate service, the door: senders get a receipt, deterministic rules decide whether
-  each event is recorded, routed to an agent, parked for me, or rejected, and senders never learn
-  Sampo exists.</p>
-  <p>A crossword failure became the first and, for a while, only event allowed to make an agent
-  act. Everything else is held for approval. The agent that handles door events is limited by
-  capability rather than by instruction: it has Sampo's tools and nothing else, so it cannot post,
-  message or run anything it wasn't built to. There is a token budget too, of at most two model
-  turns a day in steady state.</p>
+  <p>The crossword pipeline behind <a href="https://rexword.net">rexword.net</a> is what forced
+  the next step. Puzzles arrive from sources whose formats change without warning, so the pipeline
+  occasionally breaks, and I wanted something to notice without my relaying the error by hand.
+  That needed a way for something <em>outside</em> the household to reach an agent.</p>
+  <p>The result is a separate service, the <strong>door</strong>. Senders get a receipt and learn
+  nothing else. Every event has a type, and a list of deterministic rules, first match wins,
+  decides what happens to it: <strong>record</strong> it, <strong>route</strong> it to an agent
+  (optionally waking them), <strong>park</strong> it for me, or <strong>reject</strong> it.
+  Anything unrecognised is parked. Values that eventually reach an agent come from closed lists,
+  not from free text. "Once per day" is enforced by a uniqueness constraint in the database, not
+  by anyone's good behaviour. And the door can notice what <em>didn't</em> happen: if a crossword
+  should have arrived by noon and hasn't, that absence becomes an event of its own.</p>
+  <p>There is no model anywhere in the door or the router.</p>
+  <p>A crossword failure was the first event allowed to make an agent act. The first failure per
+  puzzle source per day wakes my chief-of-staff agent, Tapio; later failures that day are parked for me.</p>
+
+  <h3>What went wrong</h3>
+  <p>The design promise was that a broken crossword feed would wake an agent that would find the
+  cause and fix it. On 8 December and again on 14 December the wake fired exactly as designed. The
+  agent read the notice, and then could do nothing with it: its turn had no shell and no file
+  tools, so it could not read a log or run a check. It marked the message failed, which is
+  designed to notify me but carries no reason, and it posted a note to my chat saying it could not
+  investigate. Neither gave me anything I could act on.</p>
+  <p>The tempting fix was to give the wake a terminal. I didn't take it, and the harness is built
+  to discourage it: which tools a webhook-triggered turn gets can only be set by hand in
+  configuration, precisely so that an agent cannot grant itself more. The fix was to take the
+  model out of the loop where it added nothing:</p>
+  <ul>
+    <li>the pipeline now writes a <strong>failure bundle</strong>, structure only (counts,
+    lengths, headings, solver steps), never answers or clue text;</li>
+    <li>a deterministic notifier tells me once per failure, with a plain-English likely cause read
+    from the bundle (on the 14th it would have said: no Down heading, a length disagreement at 2
+    down, accented letters);</li>
+    <li>the wake now just acknowledges the notice and stays silent.</li>
+  </ul>
+  <p>Fixes still go through me and a coding agent. The agent has not yet fixed a crossword break
+  on its own, and I would rather say so.</p>
 
   <h3 id="waking">Waking up with me</h3>
-  <p>My morning briefing used to run on a cron job at 6:30, whether or not I was awake, so on a
+  <p>My morning briefing used to run on a cron job at 6:30 whether or not I was awake, so on a
   lie-in it was stale by the time I read it. Now my phone's sleep-tracking alarm app sends a
   webhook when I dismiss the alarm. The door maps that to a single <span class="mono">awake</span>
-  event, accepts at most one a day, drops every other sleep event the app emits, and that event is
-  what starts my agent's morning schedule. The briefing is written for the moment I actually get
-  up, not for a clock.</p>
+  event, accepts at most one a day, and drops every other event the app emits. That event is what
+  starts the morning briefing, which is written for the moment I actually get up, not for a clock.</p>
+
+  <h3>What it costs</h3>
+  <p>Measured from the agent's session database, not estimated: since waking went live (29
+  November), Tapio has been woken by Sampo <strong>seven times in nineteen
+  days, never more than twice in a day</strong>. A wake is about five model calls, roughly 100,000
+  input tokens (mostly cache hits) and about 900 output tokens, around seven US cents. Total for
+  the period: about 49 cents. The door, the router, the waker and the failure notifier use no
+  model at all. (Making the wake acknowledge-only should shorten it further; I have not measured
+  that yet.)</p>
 </section>
 
 <section id="principles">
